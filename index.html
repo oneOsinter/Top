@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>blackCheat</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0d0628 0%, #1f0f3a 40%, #1a1a4a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(8, 2, 30, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 56px 56px 40px 40px;
+      box-shadow: 0 30px 60px -10px #000000cc, inset 0 1px 2px rgba(180, 140, 255, 0.2);
+      padding: 36px 24px 40px;
+      border: 1px solid rgba(130, 90, 220, 0.3);
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    /* рамка для заголовка */
+    .title-frame {
+      background: rgba(20, 8, 50, 0.6);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 2.5px solid #9a7ae0;
+      border-radius: 80px;
+      padding: 14px 20px;
+      margin-bottom: 48px;
+      box-shadow: 0 0 30px #6f4bc066, inset 0 0 30px #9a7ae033;
+      display: inline-block;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .title-frame h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #f0eaff, #d0bcff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px #a07eff;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    /* главная кнопка в рамке */
+    .btn-main {
+      background: linear-gradient(145deg, #6f46d0, #3d2390);
+      border: 2.5px solid #b08aff;
+      border-radius: 80px;
+      padding: 18px 52px;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 12px #00000088;
+      box-shadow: 0 12px 32px -6px #1e0f44, inset 0 2px 4px #c7adff;
+      cursor: pointer;
+      transition: 0.12s ease;
+      letter-spacing: 2px;
+      width: fit-content;
+      margin: 0 auto;
+      backdrop-filter: blur(4px);
+      background: rgba(80, 40, 170, 0.8);
+      backdrop-filter: blur(6px);
+      border: 2px solid #aa8aff;
+      box-shadow: 0 0 40px #5d3abf66;
+    }
+
+    .btn-main:active {
+      transform: scale(0.93);
+      box-shadow: 0 4px 16px #1e0f44;
+      background: #4f31aa;
+    }
+
+    .btn-main:disabled {
+      opacity: 0.6;
+      transform: scale(0.96);
+      pointer-events: none;
+      filter: grayscale(0.3);
+    }
+
+    /* статусное сообщение */
+    .status-text {
+      margin-top: 36px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #d8ccff;
+      text-shadow: 0 0 30px #8b6bdf;
+      min-height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 4, 40, 0.4);
+      backdrop-filter: blur(4px);
+      border-radius: 60px;
+      padding: 14px 18px;
+      border: 1px solid #7b5bcb55;
+      letter-spacing: 0.5px;
+      transition: 0.2s;
+    }
+
+    .status-text.loading {
+      animation: pulseGlow 1.2s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { text-shadow: 0 0 10px #7a5adf; border-color: #6b4bbd55; }
+      100% { text-shadow: 0 0 40px #b89fff; border-color: #b08affaa; }
+    }
+
+    /* мелкие декоративные элементы */
+    .hint {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #7d68b0;
+      letter-spacing: 0.3px;
+      opacity: 0.7;
+    }
+
+    /* адаптив */
+    @media (max-width: 480px) {
+      .container { padding: 28px 16px 32px; }
+      .title-frame h1 { font-size: 1.9rem; }
+      .btn-main { font-size: 1.5rem; padding: 16px 40px; }
+      .status-text { font-size: 1.3rem; min-height: 3.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- рамка с заголовком -->
+    <div class="title-frame">
+      <h1>blackCheat</h1>
+    </div>
+
+    <!-- кнопка Получить -->
+    <button class="btn-main" id="getBtn">Получить</button>
+
+    <!-- статус: Получение.... / или пусто -->
+    <div class="status-text" id="statusDisplay"></div>
+
+    <div class="hint">⚡ доступ к ресурсам</div>
+  </div>
+
+  <script>
+    (function() {
+      const getBtn = document.getElementById('getBtn');
+      const statusDisplay = document.getElementById('statusDisplay');
+
+      // ссылка для перехода
+      const TARGET_URL = 'https://t.me/blackGoys?text=%E2%9C%A8%20%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%AF%20%D0%B7%D0%B0%20%D1%87%D0%B8%D1%82%D0%BE%D0%BC%20%E2%9D%97';
+
+      let timer = null;
+      let isProcessing = false;
+
+      function resetState() {
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        isProcessing = false;
+        getBtn.disabled = false;
+        getBtn.textContent = 'Получить';
+        statusDisplay.textContent = '';
+        statusDisplay.classList.remove('loading');
+      }
+
+      // обработчик нажатия
+      function handleGet() {
+        // защита от повторного нажатия
+        if (isProcessing) return;
+
+        // очищаем возможный старый таймер
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+
+        // блокируем кнопку и показываем статус
+        isProcessing = true;
+        getBtn.disabled = true;
+        getBtn.textContent = '⏳';
+        statusDisplay.textContent = 'Получение....';
+        statusDisplay.classList.add('loading');
+
+        // устанавливаем таймер на 8 секунд
+        timer = setTimeout(() => {
+          // переход по ссылке
+          window.location.href = TARGET_URL;
+          // (если переход не произойдёт по каким-то причинам — сбросим состояние, но обычно переход происходит)
+          // однако чтобы не ломать интерфейс в случае блокировки перехода, сбросим состояние через небольшую задержку
+          // но т.к. переход произойдёт, то этот код может не выполниться, но на всякий случай:
+          // сбрасываем состояние, если остались на странице (например, если ссылка не открылась)
+          setTimeout(() => {
+            resetState();
+          }, 300);
+        }, 8000);
+      }
+
+      // добавляем событие
+      getBtn.addEventListener('click', handleGet);
+
+      // если пользователь покидает страницу — чистим таймер (не критично)
+      window.addEventListener('beforeunload', function() {
+        if (timer) clearTimeout(timer);
+      });
+
+      // также сброс, если вдруг пользователь вернулся назад (но это уже не так важно)
+      // дополнительно: если по какой-то причине остались на странице после 8 сек (например, переход заблокирован)
+      // то resetState сработает через 300ms после перехода, что вернёт кнопку в исходное состояние.
+      // Но если переход всё же произошёл, то страница выгрузится.
+    })();
+  </script>
+</body>
+</html>
